@@ -81,21 +81,21 @@ async function main() {
   try {
     run('docker', [...composeArgs, 'up', '-d', 'db']);
     await waitForPort(DB_HOST, DB_PORT);
-    let migrationError;
+    let schemaSyncError;
 
     for (let attempt = 1; attempt <= 10; attempt += 1) {
       try {
-        run('npx', ['prisma', 'migrate', 'deploy'], e2eEnv);
-        migrationError = undefined;
+        run('npx', ['prisma', 'db', 'push'], e2eEnv);
+        schemaSyncError = undefined;
         break;
       } catch (error) {
-        migrationError = error;
+        schemaSyncError = error;
         await sleep(1000);
       }
     }
 
-    if (migrationError) {
-      throw migrationError;
+    if (schemaSyncError) {
+      throw schemaSyncError;
     }
 
     run('npx', ['jest', '--config', './test/jest-e2e.json', ...jestArgs], e2eEnv);

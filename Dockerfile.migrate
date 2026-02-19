@@ -9,4 +9,4 @@ RUN npm ci --ignore-scripts
 COPY prisma ./prisma/
 RUN npx prisma generate
 
-CMD ["npx", "prisma", "migrate", "deploy"]
+CMD ["npx", "prisma", "db", "push"]
