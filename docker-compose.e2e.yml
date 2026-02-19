@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - '${E2E_POSTGRES_PORT:-55432}:5432'
+    environment:
+      POSTGRES_USER: ${E2E_POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${E2E_POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${E2E_POSTGRES_DB:-nestjs_scaffold_test}
+    volumes:
+      - postgres_e2e_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${E2E_POSTGRES_USER:-postgres}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_e2e_data:
