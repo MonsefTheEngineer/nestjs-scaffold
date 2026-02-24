@@ -8,6 +8,7 @@ Starter repository for creating new backend services with a shared NestJS stack.
 - PostgreSQL + Prisma
 - JWT auth (access + refresh)
 - Pino logging (`nestjs-pino`)
+- Swagger / OpenAPI docs
 - Jest (unit + e2e)
 - Docker / Docker Compose
 - GitHub Actions CI
@@ -65,3 +66,12 @@ Starter repository for creating new backend services with a shared NestJS stack.
   ```
 
 `POSTGRES_PORT` can be overridden in `.env` to avoid local port collisions.
+
+## API Docs
+
+- Swagger UI: `http://localhost:3000/api/docs`
+- OpenAPI JSON: `http://localhost:3000/api/docs-json`
+
+Configure with:
+- `SWAGGER_ENABLED`
+- `SWAGGER_PATH`

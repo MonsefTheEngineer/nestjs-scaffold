@@ -5,8 +5,10 @@ import { JwtAuthGuard, JwtRefreshGuard } from './guards';
 import { CurrentUser } from '@/common/decorators';
 import { ActiveUser, AuthTokens } from './interfaces';
 import { JwtRefreshPayload } from './strategies';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 @Controller('auth')
+@ApiTags('Auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
@@ -23,6 +25,7 @@ export class AuthController {
 
   @Post('refresh')
   @UseGuards(JwtRefreshGuard)
+  @ApiBearerAuth('access-token')
   @HttpCode(HttpStatus.OK)
   async refresh(@CurrentUser() user: JwtRefreshPayload): Promise<AuthTokens> {
     return this.authService.refreshTokens(user.sub, user.refreshToken);
@@ -30,6 +33,7 @@ export class AuthController {
 
   @Post('logout')
   @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
   @HttpCode(HttpStatus.OK)
   async logout(@CurrentUser() user: ActiveUser): Promise<{ message: string }> {
     await this.authService.logout(user.sub);

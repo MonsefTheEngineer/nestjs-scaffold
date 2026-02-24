@@ -19,4 +19,8 @@ export default registerAs('app', () => ({
     ttl: parseInt(process.env.THROTTLE_TTL || '60000', 10),
     limit: parseInt(process.env.THROTTLE_LIMIT || '10', 10),
   },
+  swagger: {
+    enabled: (process.env.SWAGGER_ENABLED || 'true') === 'true',
+    path: process.env.SWAGGER_PATH || 'api/docs',
+  },
 }));

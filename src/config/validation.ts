@@ -11,4 +11,6 @@ export const validationSchema = Joi.object({
   CORS_ORIGIN: Joi.string().default('http://localhost:3000'),
   THROTTLE_TTL: Joi.number().default(60000),
   THROTTLE_LIMIT: Joi.number().default(10),
+  SWAGGER_ENABLED: Joi.boolean().default(true),
+  SWAGGER_PATH: Joi.string().default('api/docs'),
 });

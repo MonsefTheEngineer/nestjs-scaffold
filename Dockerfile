@@ -1,7 +1,7 @@
 # ---- Base ----
 FROM node:20-alpine AS base
 WORKDIR /app
-RUN apk add --no-cache libc6-compat
+RUN apk add --no-cache libc6-compat openssl
 
 # ---- Dependencies (all, for build) ----
 FROM base AS deps
@@ -19,7 +19,7 @@ RUN npm run build
 # ---- Production dependencies only ----
 FROM base AS prod-deps
 COPY package.json package-lock.json* ./
-RUN npm ci --ignore-scripts --omit=dev
+RUN npm ci --omit=dev
 COPY --from=deps /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=deps /app/node_modules/@prisma ./node_modules/@prisma
 
