@@ -1,10 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { User } from '@prisma/client';
 import { PrismaService } from '@/database/prisma.service';
 import { UpdateUserDto } from './dto';
 import { hashData } from '@/common/utils';
-
-type SafeUser = Omit<User, 'password' | 'hashedRefreshToken'>;
+import { SafeUser } from './types';
 
 @Injectable()
 export class UsersService {

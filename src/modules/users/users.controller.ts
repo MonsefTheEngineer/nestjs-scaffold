@@ -17,6 +17,7 @@ import { JwtAuthGuard } from '@/modules/auth/guards';
 import { RolesGuard } from '@/common/guards';
 import { Roles, CurrentUser } from '@/common/decorators';
 import { ActiveUser } from '@/modules/auth/interfaces';
+import { SafeUser } from './types';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 @Controller('users')
@@ -28,18 +29,18 @@ export class UsersController {
 
   @Get()
   @Roles(Role.ADMIN)
-  async findAll(): Promise<unknown> {
+  async findAll(): Promise<SafeUser[]> {
     return this.usersService.findAll();
   }
 
   @Get('me')
-  async getProfile(@CurrentUser() user: ActiveUser): Promise<unknown> {
+  async getProfile(@CurrentUser() user: ActiveUser): Promise<SafeUser> {
     return this.usersService.findById(user.sub);
   }
 
   @Get(':id')
   @Roles(Role.ADMIN)
-  async findOne(@Param('id', ParseUUIDPipe) id: string): Promise<unknown> {
+  async findOne(@Param('id', ParseUUIDPipe) id: string): Promise<SafeUser> {
     return this.usersService.findById(id);
   }
 
@@ -48,7 +49,7 @@ export class UsersController {
   async update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateUserDto,
-  ): Promise<unknown> {
+  ): Promise<SafeUser> {
     return this.usersService.update(id, dto);
   }
 
